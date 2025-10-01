@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Werkudara - Legenda Ksatria Pandawa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #164e63 50%, #06b6d4 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(30, 27, 75, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(0, 0, 0, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #e0aaff, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #e0aaff;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,144C960,149,1056,139,1152,122.7C1248,107,1344,85,1392,74.7L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') bottom center no-repeat;
+            background-size: cover;
+            animation: wave 10s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+            text-align: center;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-image {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 2rem;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid rgba(6, 182, 212, 0.5);
+            box-shadow: 0 10px 40px rgba(6, 182, 212, 0.4);
+            animation: float 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.1);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(45deg, #06b6d4, #3b82f6);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(6, 182, 212, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(6, 182, 212, 0.6);
+        }
+
+        /* Content Section */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 5rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #e0aaff;
+        }
+
+        .card p {
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .quote-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 5px solid #06b6d4;
+            padding: 2rem;
+            margin: 3rem 0;
+            border-radius: 10px;
+            font-style: italic;
+            font-size: 1.3rem;
+            position: relative;
+        }
+
+        .quote-box::before {
+            content: '"';
+            font-size: 5rem;
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            color: #06b6d4;
+            opacity: 0.3;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #06b6d4;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+
+        /* Story Section */
+        .story-section {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 5rem 0;
+            margin-top: 5rem;
+        }
+
+        .story-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .story-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 5rem;
+        }
+
+        .story-item:nth-child(even) {
+            direction: rtl;
+        }
+
+        .story-item:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .story-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .story-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(6, 182, 212, 0.5);
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: transparent;
+        }
+
+        .story-content h3 {
+            font-size: 2rem;
+            color: #06b6d4;
+            margin-bottom: 1rem;
+        }
+
+        .story-content p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .story-highlight {
+            background: rgba(192, 132, 252, 0.1);
+            border-left: 4px solid #e0aaff;
+            padding: 1rem 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: 8px;
+            font-style: italic;
+        }
+
+        @media (max-width: 968px) {
+            .story-item {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .story-item:nth-child(even) {
+                direction: ltr;
+            }
+
+            .story-image {
+                height: 300px;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: #1e1b4b;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 0;
+        }
+
+        footer p {
+            opacity: 0.7;
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .hero-image {
+                width: 180px;
+                height: 180px;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Hamburger Menu for Mobile */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #fff;
+            margin: 3px 0;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: rgba(0, 0, 0, 0.95);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">👑 ꦮꦼꦂꦏꦸꦢꦫ</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#stories">Kisah Werkudara</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-image">
+                <img src="assets/image/Werkudara.jpg" alt="Werkudara">
+            </div>
+            <h1>WERKUDARA</h1>
+            <p>Ksatria Pandawa yang Tak Pernah Tunduk</p>
+            <a href="#stories" class="btn">Jelajahi Kisahnya</a>
+        </div>
+    </section>
+
+
+    <!-- Story Section -->
+    <section class="story-section fade-in" id="stories">
+        <div class="story-container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 3rem; text-align: center;">Kisah Legendaris Werkudara</h2>
+            
+            <!-- Story 1 -->
+            <div class="story-item story-1 fade-in">
+                <div class="story-image">
+                    <img src="assets/image/Werkuda.jpg" alt="Kelahiran Werkudara">
+                </div>
+                <div class="story-content">
+                    <h3>🌟 Kelahiran Sang Ksatria</h3>
+                    <p>
+                        Werkudara, atau yang juga dikenal dengan nama Bima, Bimasena, dan Bayusuta, lahir sebagai putra kedua 
+                        Prabu Pandu dengan Dewi Kunti di Kerajaan Hastinapura. Kelahirannya dipenuhi dengan pertanda-pertanda 
+                        luar biasa yang menandakan ia akan menjadi ksatria yang sangat istimewa. Sejak dalam kandungan, 
+                        Dewi Kunti merasakan kekuatan yang luar biasa dari sang bayi.
+                    </p>
+                    <p>
+                        Ketika dilahirkan, tubuh Werkudara sudah menunjukkan keistimewaan. Kulitnya hitam legam seperti awan 
+                        mendung, tubuhnya kekar dan kuat melebihi bayi normal. Bahkan saat baru lahir, tangisannya begitu 
+                        keras hingga menggetarkan istana. Para dewa memberikan berkah khusus kepadanya: kuku panjang bernama 
+                        Pancanaka yang tajam seperti senjata, kulit yang keras seperti baja yang sulit ditembus senjata, 
+                        dan kekuatan fisik yang tiada tara.
+                    </p>
+                    <p>
+                        Berbeda dengan kakaknya Yudhistira yang bijaksana dan diplomatis, atau adiknya Arjuna yang tampan dan 
+                        mahir memanah, Werkudara tumbuh dengan karakter yang sangat berbeda. Ia tegas, jujur, blak-blakan, 
+                        dan tidak suka basa-basi. Sejak kecil, ia sudah menunjukkan sifat pelindung yang kuat terhadap 
+                        saudara-saudaranya. Ia rela berkorban dan menghadapi bahaya demi melindungi keluarganya.
+                    </p>
+                    <p>
+                        Dalam pewayangan, Werkudara digambarkan dengan ciri khas yang sangat mudah dikenali: tubuh besar dan 
+                        kekar, mata melotot menunjukkan keberanian, rambut digelung ke atas (gelung minangkara), dan selalu 
+                        mengenakan kain poleng (kotak-kotak hitam putih) sebagai simbol keseimbangan antara baik dan buruk. 
+                        Penampilannya yang gagah dan tegas mencerminkan karakternya yang jujur dan tidak mengenal kompromi.
+                    </p>
+                    <div class="story-highlight">
+                        "Kekuatan sejati bukan hanya dari otot, tetapi dari keberanian untuk selalu jujur dan teguh pada prinsip."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story 2 -->
+            <div class="story-item fade-in">
+                <div class="story-image">
+                    <img src="assets/image/Werku.jpg" alt="Pencarian Tirta Perwitasari">
+                </div>
+                <div class="story-content">
+                    <h3>💧 Pencarian Tirta Perwitasari</h3>
+                    <p>
+                        Kisah Dewa Ruci atau pencarian Tirta Perwitasari adalah salah satu episode paling terkenal dan filosofis 
+                        dalam kehidupan Werkudara. Kisah ini dimulai ketika guru Werkudara, Resi Durna (Drona), memberikan tugas 
+                        yang tampaknya mustahil: mencari Tirta Perwitasari atau air kehidupan yang konon berada di dasar 
+                        samudra yang sangat dalam. Sebenarnya, Durna memiliki niat jahat untuk membunuh Werkudara karena 
+                        dendam keluarga, namun takdir berkata lain.
+                    </p>
+                    <p>
+                        Dengan kesetiaan dan ketaatan pada guru, Werkudara berangkat tanpa ragu meski mengetahui bahaya yang 
+                        menghadang. Ia menyelam ke dasar samudra yang gelap dan penuh bahaya. Di sana, ia menghadapi berbagai 
+                        rintangan mengerikan: naga raksasa yang menjaga samudra, arus deras yang dapat menghancurkan batu, 
+                        dan kegelapan yang mencekam. Namun dengan kekuatan dan keberaniannya, Werkudara terus maju tanpa 
+                        mundur selangkah pun.
+                    </p>
+                    <p>
+                        Di kedalaman samudra yang paling dalam, Werkudara bertemu dengan sosok kecil yang bercahaya bernama 
+                        Dewa Ruci. Sosok ini sebenarnya adalah perwujudan dari jati diri Werkudara sendiri, guru sejati yang 
+                        berada dalam diri setiap manusia. Dewa Ruci mengajarkan ilmu sangkan paraning dumadi (dari mana 
+                        datang dan akan kemana), hakikat kehidupan, dan makna keberadaan manusia di dunia.
+                    </p>
+                    <p>
+                        Dalam pertemuan yang penuh makna ini, Werkudara belajar bahwa Tirta Perwitasari yang sesungguhnya 
+                        bukanlah air fisik, melainkan pengetahuan spiritual dan kebijaksanaan tentang kehidupan. Ia diajarkan 
+                        untuk mengendalikan nafsu, memahami hakikat diri, dan menemukan kedamaian dalam jiwa. Dewa Ruci 
+                        masuk ke dalam telinga Werkudara dan membawanya berkeliling alam semesta dalam bentuk roh, 
+                        menunjukkan keagungan ciptaan Tuhan dan kefanaan dunia.
+                    </p>
+                    <p>
+                        Setelah perjalanan spiritual ini, Werkudara kembali dengan pemahaman yang jauh lebih dalam tentang 
+                        kehidupan. Ia tidak hanya kuat secara fisik, tetapi juga bijaksana secara spiritual. Kisah ini 
+                        mengajarkan bahwa kekuatan sejati datang dari pengendalian diri, kebijaksanaan, dan pemahaman 
+                        tentang hakikat kehidupan. Werkudara yang tadinya hanya mengandalkan kekuatan fisik, kini menjadi 
+                        ksatria yang sempurna: kuat, bijaksana, dan memahami tujuan hidupnya.
+                    </p>
+                    <div class="story-highlight">
+                        "Dalam keheningan jiwa dan kedalaman samudra batin, kita menemukan kekuatan dan kebijaksanaan yang sesungguhnya. Guru sejati ada dalam diri kita sendiri."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story 3 -->
+            <div class="story-item fade-in">
+                <div class="story-image">
+                    <img src="assets/image/Wer.jpg">
+                </div>
+                <div class="story-content">
+                    <h3>⚔️ Perang Bharatayuddha</h3>
+                    <p>
+                        Perang Bharatayuddha adalah perang besar antara Pandawa dan Kurawa yang berlangsung selama 18 hari 
+                        di medan Kurukshetra. Perang ini terjadi karena Kurawa, dipimpin oleh Duryodana, menolak memberikan 
+                        hak Pandawa atas kerajaan Hastinapura meski sudah menjadi haknya. Dalam perang dahsyat ini, Werkudara 
+                        menjadi salah satu pahlawan utama yang paling ditakuti oleh pihak musuh.
+                    </p>
+                    <p>
+                        Dengan senjata andalannya, Gada Rujakpala yang sangat berat dan mematikan, Werkudara menjadi momok 
+                        menakutkan di medan perang. Gada ini hanya bisa diangkat olehnya karena kekuatan fisiknya yang luar 
+                        biasa. Setiap ayunan gadanya mampu menghancurkan pasukan musuh, meremukkan gajah perang, dan 
+                        menghancurkan kereta perang. Tidak ada yang berani menghadapinya secara langsung karena kekuatannya 
+                        yang mengerikan.
+                    </p>
+                    <p>
+                        Selama 18 hari perang, Werkudara mengalahkan banyak jenderal dan ksatria Kurawa yang terkenal. 
+                        Ia membunuh Dursasana, adik Duryodana yang pernah menghina Dewi Drupadi dengan menarik rambutnya 
+                        dan mencoba membuka pakaiannya di hadapan umum. Werkudara yang sangat marah memenuhi sumpahnya: 
+                        ia merobek dada Dursasana dan meminum darahnya sebagai pembalasan atas penghinaan terhadap istrinya. 
+                        Tindakan ini menunjukkan betapa Werkudara sangat melindungi kehormatan keluarganya.
+                    </p>
+                    <p>
+                        Puncak dari kehebatan Werkudara terjadi pada hari terakhir perang. Pertarungan legendaris antara 
+                        Werkudara dan Duryodana, pemimpin Kurawa, menjadi penutup perang besar ini. Duryodana dikenal sebagai 
+                        ahli ilmu gada terbaik, bahkan gurunya Resi Durna mengakui kehebatannya. Namun Werkudara tidak gentar. 
+                        Pertarungan sengit terjadi, kedua ksatria saling menyerang dengan gada mereka yang berat.
+                    </p>
+                    <p>
+                        Dalam pertarungan yang berlangsung lama, Werkudara menggunakan kombinasi kekuatan, strategi, dan 
+                        tekad yang kuat. Atas petunjuk Krishna, Werkudara menyerang paha Duryodana, satu-satunya bagian 
+                        tubuhnya yang tidak kebal. Meski cara ini dianggap melanggar aturan perang oleh sebagian pihak, 
+                        Werkudara melakukannya demi menegakkan keadilan dan mengakhiri kezaliman Kurawa. Duryodana tumbang, 
+                        dan kemenangan Pandawa pun terwujud.
+                    </p>
+                    <p>
+                        Peran Werkudara dalam Perang Bharatayuddha menunjukkan bahwa ia bukan hanya ksatria yang kuat, 
+                        tetapi juga pejuang keadilan yang tidak kenal kompromi. Ia rela melakukan apapun, bahkan hal yang 
+                        dianggap kontroversial, demi menegakkan kebenaran dan melindungi yang benar. Kesetiaannya pada 
+                        keluarga dan prinsipnya menjadikannya salah satu tokoh paling dihormati dalam pewayangan.
+                    </p>
+                    <div class="story-highlight">
+                        "Keadilan harus ditegakkan dengan tangan yang kuat dan hati yang teguh, meski harus melalui jalan yang penuh darah dan air mata. Kezaliman tidak boleh dibiarkan menang."
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Werkudara Legacy | Warisan Budaya Nusantara</p>
+        <p style="margin-top: 0.5rem;">Dibuat dengan ❤️ untuk melestarikan nilai-nilai luhur</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        fadeElements.forEach(element => {
+            fadeInObserver.observe(element);
+        });
+
+        // Animated counter for stats
+        const statNumbers = document.querySelectorAll('.stat-number');
+        let hasAnimated = false;
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !hasAnimated) {
+                    hasAnimated = true;
+                    statNumbers.forEach(stat => {
+                        const target = parseInt(stat.getAttribute('data-target'));
+                        const duration = 2000;
+                        const increment = target / (duration / 16);
+                        let current = 0;
+
+                        const updateCounter = () => {
+                            current += increment;
+                            if (current < target) {
+                                stat.textContent = Math.floor(current);
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                stat.textContent = target;
+                            }
+                        };
+
+                        updateCounter();
+                    });
+                }
+            });
+        }, {
+            threshold: 0.5
+        });
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // Card hover effect with tilt
+        const cards = document.querySelectorAll('.card');
+        
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+            });
+        });
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
